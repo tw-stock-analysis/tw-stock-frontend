@@ -6,6 +6,7 @@ import {
   useLocation,
   useNavigation,
 } from 'react-router-dom'
+import { ComparisonTray } from '../components/ComparisonSelection'
 import { AuthControls } from '../components/AuthControls'
 import { useAuth } from '../features/auth/AuthProvider'
 
@@ -53,7 +54,7 @@ export function App() {
             <NavLink to="/stocks">個股分析</NavLink>
             <NavLink to="/research">研究工具</NavLink>
             <NavLink to="/market">交易資料</NavLink>
-            <NavLink to="/watchlists/demo">自選股</NavLink>
+            <NavLink to="/watchlists">自選股</NavLink>
           </nav>
           <AuthControls />
         </div>
@@ -83,11 +84,12 @@ export function App() {
           <Outlet />
         )}
       </main>
+      <div className="page">
+        <ComparisonTray />
+      </div>
       <footer className="page footer">
         <span>台股研究室 · 讓每一次研究，都有脈絡。</span>
-        <span>
-          資料依 TWSE／FinMind 發布頻率更新；自選股清單為示範資料。
-        </span>
+        <span>資料依 TWSE／FinMind 發布頻率更新；個人研究僅本人可存取。</span>
       </footer>
     </>
   )

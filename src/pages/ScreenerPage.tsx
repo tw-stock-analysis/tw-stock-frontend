@@ -1,3 +1,4 @@
+import { useComparisonSelection } from '../components/ComparisonSelection'
 import { useEffect, useRef, useState } from 'react'
 import { Form, Link, useLoaderData, useRevalidator } from 'react-router-dom'
 import {
@@ -19,12 +20,11 @@ export function ScreenerPage() {
     useLoaderData() as ResearchPageData<ScreenerResponse>
   const loading = useRevalidator().state !== 'idle'
   const params = new URLSearchParams(query)
-  const [selected, setSelected] = useState<string[]>([])
+  const { codes: selected, add, remove } = useComparisonSelection()
   const [exporting, setExporting] = useState(false)
   const [exportError, setExportError] = useState<string | null>(null)
   const exportController = useRef<AbortController | null>(null)
   useEffect(() => {
-    setSelected([])
     setExportError(null)
     setExporting(false)
     return () => exportController.current?.abort()
@@ -218,11 +218,7 @@ export function ScreenerPage() {
                   caption="選股結果"
                   selected={selected}
                   onSelect={(code) =>
-                    setSelected((current) =>
-                      current.includes(code)
-                        ? current.filter((item) => item !== code)
-                        : [...current, code].slice(0, 4),
-                    )
+                    selected.includes(code) ? remove(code) : add(code)
                   }
                 />
               ) : (

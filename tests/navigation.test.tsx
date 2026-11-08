@@ -90,7 +90,7 @@ function renderRoute(path = '/') {
 const navigation = () =>
   within(screen.getByRole('navigation', { name: '主要導覽' }))
 
-it('navigates between home, stocks, trading data and the existing demo watchlist', async () => {
+it('navigates between public pages and requires login for personal watchlists', async () => {
   const router = renderRoute()
   await screen.findByRole('heading', { name: /看懂台股/ })
   expect(navigation().getByRole('link', { name: '首頁' })).toHaveAttribute(
@@ -107,7 +107,8 @@ it('navigates between home, stocks, trading data and the existing demo watchlist
   fireEvent.click(navigation().getByRole('link', { name: '交易資料' }))
   await screen.findByRole('heading', { level: 1, name: '交易資料' })
   fireEvent.click(navigation().getByRole('link', { name: '自選股' }))
-  await screen.findByRole('heading', { level: 1, name: '自選股' })
+  await screen.findByRole('heading', { level: 1, name: '登入台股研究室' })
+  expect(router.state.location.search).toContain('next=%2Fwatchlists')
   await act(() => router.navigate(-1))
   await screen.findByRole('heading', { level: 1, name: '交易資料' })
 })
@@ -270,7 +271,7 @@ it('shows a missing dataset page and preserves navigation', async () => {
 })
 
 it('keeps the labelled watchlist with real stock links and removes old demo detail pages', async () => {
-  const router = renderRoute('/watchlists')
+  const router = renderRoute('/watchlists/demo')
   await screen.findByRole('heading', { level: 1, name: '自選股' })
   expect(router.state.location.pathname).toBe('/watchlists/demo')
   expect(fetchMock).not.toHaveBeenCalled()

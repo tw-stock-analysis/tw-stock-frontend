@@ -367,3 +367,23 @@ button:disabled, input:disabled { opacity: .5; cursor: default; }
 .security-results li {border-bottom:1px solid #d8dfdb;padding:.75rem 0;}
 
 .search-form .identity-include-history {display:flex;align-items:flex-start;gap:.5rem;}
+
+/* Company research keeps tabs and wide data inside their own scroll regions. */
+.study-tabs { display: flex; gap: .5rem; overflow-x: auto; padding: .75rem 0; border-bottom: 1px solid var(--line, #dce3dd); margin-bottom: 1.5rem; }
+.study-tabs a { flex: 0 0 auto; padding: .7rem 1rem; border-radius: .5rem; text-decoration: none; }
+.study-tabs a.active { background: #176457; color: white; }
+.health-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 1rem; }
+.health-grid h3 { margin-top: 0; font-size: 1rem; }
+.health-grid strong { font-size: 1.4rem; overflow-wrap: anywhere; }
+.health-grid details { margin-top: 1rem; }
+.inline-form { display: flex; flex-wrap: wrap; gap: .75rem; align-items: end; margin: 1rem 0; }
+.inline-form label, .private-research label { display: grid; gap: .5rem; margin: .75rem 0; }
+.private-research input, .private-research textarea, .private-research select { width: 100%; max-width: 100%; box-sizing: border-box; }
+.private-research form { max-width: 780px; }
+.note-preview { white-space: pre-wrap; overflow-wrap: anywhere; }
+.comparison-tray { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; padding: 1rem; border: 1px solid #b6cec2; background: #f0f6f2; border-radius: .75rem; margin-block: 1rem; }
+.watchlist-items { padding-left: 1.3rem; }
+.watchlist-items li { padding-block: .6rem; overflow-wrap: anywhere; }
+.watchlist-items button { margin-left: .5rem; }
+#my-research { scroll-margin-top: 1rem; }
+@media (max-width: 600px) { .inline-form > label { width: 100%; } .inline-form input { max-width: 100%; min-width: 0; } }

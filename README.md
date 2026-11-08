@@ -2,6 +2,8 @@
 
 本資料夾有自己的 package.json、.env 與 node_modules；不使用 backend/.venv，也不需要 Docker 啟動前端。
 
+個股主入口 `/stocks/:code` 已整合總覽、財務、估值與股利、籌碼與事件及私人筆記。真正的個人自選股為 `/watchlists`，比較列可跨選股與研究頁使用並保存命名組合。規格與範圍見[整合研究 v1](docs/product/stock-research-v1.md)。
+
 ## 使用 Docker 開發
 
 也可以用後端儲存庫的 `docker-compose.dev.yml` 同時啟動 Vite、FastAPI 與 PostgreSQL。前後端儲存庫放在同一層，在後端目錄執行：
