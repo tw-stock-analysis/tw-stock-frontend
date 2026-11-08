@@ -17,6 +17,11 @@ export function ResearchHeading({
         <p className="intro">{description}</p>
       </header>
       <nav className="research-nav" aria-label="研究工具">
+        <NavLink to="/research" end>
+          研究首頁
+        </NavLink>
+        <NavLink to="/learn">新手村</NavLink>
+        <NavLink to="/practice">模擬投資與日誌</NavLink>
         <NavLink to="/instruments">多市場名錄</NavLink>
         <NavLink to="/research/security-identity">歷史證券身分</NavLink>
         <NavLink to="/research/market-screen">全市場基本面掃描</NavLink>

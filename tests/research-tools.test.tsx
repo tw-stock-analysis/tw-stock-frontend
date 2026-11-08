@@ -119,7 +119,7 @@ function renderPath(path: string) {
 }
 
 it('opens research tools from navigation and preserves leading zero identifiers and exact values', async () => {
-  renderPath('/research')
+  renderPath('/research/screener')
   await screen.findByRole('table')
   expect(
     screen.getByRole('heading', { name: '選股篩選器', level: 1 }),

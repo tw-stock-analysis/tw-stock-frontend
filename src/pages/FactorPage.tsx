@@ -83,6 +83,57 @@ export function FactorPage() {
         title="基本面與籌碼選股"
         description="指定最多 10 檔候選，依序查詢營收、財報比率與法人連買。空白門檻不查詢該項。"
       />
+      <section className="section" aria-label="條件練習範本">
+        <h2>從一個問題開始篩選</h2>
+        <p>
+          範本只是可調整的練習條件，不代表好公司或買賣推薦；按下執行才會查詢候選資料。
+        </p>
+        <div className="actions">
+          <button
+            className="text-button"
+            disabled={busy}
+            onClick={() => {
+              setQuery((old) => ({ ...old, rules: { min_revenue_yoy: '0' } }))
+              setResult(null)
+              setError('')
+              setNotice('')
+            }}
+          >
+            營收是否成長？
+          </button>
+          <button
+            className="text-button"
+            disabled={busy}
+            onClick={() => {
+              setQuery((old) => ({
+                ...old,
+                rules: { min_operating_margin: '0', max_debt_ratio: '50' },
+              }))
+              setResult(null)
+              setError('')
+              setNotice('')
+            }}
+          >
+            獲利與負債結構？
+          </button>
+          <button
+            className="text-button"
+            disabled={busy}
+            onClick={() => {
+              setQuery((old) => ({
+                ...old,
+                rules: { min_foreign_streak: '3', min_trust_streak: '3' },
+              }))
+              setResult(null)
+              setError('')
+              setNotice('')
+            }}
+          >
+            法人是否連續買進？
+          </button>
+        </div>
+        <Link to="/learn">先看名詞與指標限制 →</Link>
+      </section>
       <form
         className="search-form lab-form"
         onSubmit={(e) => {

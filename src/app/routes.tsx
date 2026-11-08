@@ -2,7 +2,7 @@ import { InstrumentsPage, loadInstruments } from '../pages/InstrumentsPage'
 import { FactorPage } from '../pages/FactorPage'
 import { BacktestPage } from '../pages/BacktestPage'
 import { WorkspacePage } from '../pages/WorkspacePage'
-import { Navigate, type RouteObject } from 'react-router-dom'
+import type { RouteObject } from 'react-router-dom'
 import { HomePage } from '../pages/HomePage'
 import { NotFoundPage } from '../pages/NotFoundPage'
 import { PersonalWatchlistsPage } from '../pages/PersonalWatchlistsPage'
@@ -105,11 +105,19 @@ export const routes: RouteObject[] = [
         loader: loadAdvancedResearch,
         errorElement: <TradingErrorPage />,
       },
+      {
+        path: 'learn',
+        lazy: async () => ({
+          Component: (await import('../pages/LearnPage')).LearnPage,
+        }),
+      },
       { path: 'research/factors', element: <FactorPage /> },
       { path: 'research/backtest', element: <BacktestPage /> },
       {
         path: 'research',
-        element: <Navigate to="/research/screener" replace />,
+        lazy: async () => ({
+          Component: (await import('../pages/ResearchHubPage')).ResearchHubPage,
+        }),
       },
       {
         path: 'research/screener',
@@ -146,6 +154,12 @@ export const routes: RouteObject[] = [
         element: <RequireAuth />,
         children: [
           { path: 'watchlists', element: <PersonalWatchlistsPage /> },
+          {
+            path: 'practice',
+            lazy: async () => ({
+              Component: (await import('../pages/PracticePage')).PracticePage,
+            }),
+          },
           { path: 'account/sessions', element: <SessionsPage /> },
           { path: 'workspace', element: <WorkspacePage key="workspace" /> },
           {

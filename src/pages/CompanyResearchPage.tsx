@@ -139,6 +139,7 @@ export function CompanyResearchPage() {
                 : '加入比較'}
           </button>
           <Link to={viewPath('notes')}>寫研究筆記</Link>
+          <Link to={`/practice?code=${code}`}>用虛擬資金練習</Link>
           <button
             className="text-button"
             disabled={loading}

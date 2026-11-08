@@ -387,3 +387,11 @@ button:disabled, input:disabled { opacity: .5; cursor: default; }
 .watchlist-items button { margin-left: .5rem; }
 #my-research { scroll-margin-top: 1rem; }
 @media (max-width: 600px) { .inline-form > label { width: 100%; } .inline-form input { max-width: 100%; min-width: 0; } }
+
+.goal-grid, .mission-grid, .allocation-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:1rem;}
+.goal-grid article {display:flex;flex-direction:column;align-items:flex-start;gap:.75rem;}
+.goal-grid h2 {margin-bottom:0;}
+.mission-grid {list-style:none;padding:0;}
+.allocation-donut {display:block;width:100%;max-width:260px;margin-inline:auto;}
+.practice-journal {margin-block:1rem;overflow-wrap:anywhere;}
+.practice-journal textarea, .lab-form textarea {display:block;width:100%;max-width:100%;font:inherit;box-sizing:border-box;}
