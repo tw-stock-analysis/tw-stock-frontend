@@ -1,0 +1,19 @@
+# syntax=docker/dockerfile:1
+FROM node:24-bookworm-slim AS build
+WORKDIR /app
+COPY package.json package-lock.json ./
+RUN --mount=type=secret,id=proxy_ca \
+    if [ -f /run/secrets/proxy_ca ]; then export NODE_EXTRA_CA_CERTS=/run/secrets/proxy_ca; fi; \
+    npm ci
+COPY . .
+RUN npm run build
+
+FROM nginx:stable-alpine
+COPY --from=build /app/dist /usr/share/nginx/html
+COPY deploy/render/nginx.conf.template /etc/nginx/templates/render.conf.template
+COPY deploy/render/start-nginx.sh /usr/local/bin/start-render-nginx
+RUN chmod 755 /usr/local/bin/start-render-nginx \
+    && test -s /etc/ssl/certs/ca-certificates.crt
+ENV PORT=10000
+EXPOSE 10000
+ENTRYPOINT ["/usr/local/bin/start-render-nginx"]
