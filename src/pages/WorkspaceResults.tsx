@@ -1,3 +1,4 @@
+import { PortfolioAllocation } from '../components/PortfolioAllocation'
 import type { Valuation, FactorResult } from '../services/lab'
 import { metrics } from '../services/lab'
 export function FactorResults({
@@ -26,6 +27,7 @@ export function FactorResults({
           {!valuation.complete && (
             <p role="alert">部分持股無法估值，未實現與總損益留空。</p>
           )}
+          <PortfolioAllocation allocation={valuation.allocation} />
           <dl className="lab-summary">
             {[
               ['已實現', valuation.realized],

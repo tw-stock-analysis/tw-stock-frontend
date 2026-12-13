@@ -1,5 +1,5 @@
 import type { LoaderFunctionArgs } from 'react-router-dom'
-import { APIError, requestJSON } from './twse'
+import { requestJSON } from './twse'
 
 export interface StockSource {
   source: 'TWSE'
@@ -61,37 +61,8 @@ export interface StockSearchPageData {
   response: StockSearchResponse | null
   error: string | null
 }
-export interface StockSection<T> {
-  response: StockResponse<T | null> | null
-  error: string | null
-}
-export interface StockDetailData {
-  code: string
-  quote: StockResponse<StockQuote> | null
-  error: string | null
-  notFound: boolean
-  valuation: StockSection<StockValuation>
-  margin: StockSection<StockMargin>
-}
-
 const message = (error: unknown) =>
   error instanceof Error ? error.message : '目前無法取得資料。'
-
-async function loadSection<T>(
-  path: string,
-  signal: AbortSignal,
-): Promise<StockSection<T>> {
-  signal.throwIfAborted()
-  try {
-    return {
-      response: await requestJSON<StockResponse<T | null>>(path, signal),
-      error: null,
-    }
-  } catch (error) {
-    if (signal.aborted) throw error
-    return { response: null, error: message(error) }
-  }
-}
 
 export async function loadStocks({
   request,
@@ -116,46 +87,4 @@ export async function loadStocks({
     if (request.signal.aborted) throw error
     return { q, response: null, error: message(error) }
   }
-}
-
-export async function loadStockDetail({
-  params,
-  request,
-}: Pick<LoaderFunctionArgs, 'params' | 'request'>): Promise<StockDetailData> {
-  const code = params.code ?? ''
-  const result: StockDetailData = {
-    code,
-    quote: null,
-    error: null,
-    notFound: false,
-    valuation: { response: null, error: null },
-    margin: { response: null, error: null },
-  }
-  if (!/^[0-9A-Z]{4,6}$/.test(code)) {
-    return { ...result, notFound: true, error: '請使用有效的上市證券代碼。' }
-  }
-  try {
-    result.quote = await requestJSON<StockResponse<StockQuote>>(
-      `/api/v1/stocks/${code}`,
-      request.signal,
-    )
-  } catch (error) {
-    if (request.signal.aborted) throw error
-    return {
-      ...result,
-      notFound: error instanceof APIError && error.code === 'STOCK_NOT_FOUND',
-      error: message(error),
-    }
-  }
-  // Sections use separate fresh HTTP calls, in order. A failed optional section
-  // does not replace this request's successful quote, and never uses old data.
-  result.valuation = await loadSection<StockValuation>(
-    `/api/v1/stocks/${code}/valuation`,
-    request.signal,
-  )
-  result.margin = await loadSection<StockMargin>(
-    `/api/v1/stocks/${code}/margin`,
-    request.signal,
-  )
-  return result
 }

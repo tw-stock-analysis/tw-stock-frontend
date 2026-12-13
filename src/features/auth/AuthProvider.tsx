@@ -82,6 +82,8 @@ export function safeReturnPath(value: string | null): string {
       path === '/account/sessions' ||
       path === '/workspace' ||
       path === '/portfolio' ||
+      path === '/practice' ||
+      path === '/learn' ||
       /^\/(stocks|market|watchlists|instruments|research)(\/|$)/.test(path))
   ) {
     return path + parsed.search + parsed.hash

@@ -38,10 +38,15 @@ export function HomePage() {
             <Link className="button" to="/market">
               探索交易資料 <span aria-hidden="true">↗</span>
             </Link>
+            <Link className="text-link" to="/learn">
+              新手村與模擬練習 →
+            </Link>
             <Link className="text-link" to="/stocks">
               搜尋個股 →
             </Link>
-            <Link className="text-link" to="/research/screener">選股篩選器 →</Link>
+            <Link className="text-link" to="/research/screener">
+              選股篩選器 →
+            </Link>
           </div>
         </div>
         <aside className="research-note">

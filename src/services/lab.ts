@@ -1,3 +1,4 @@
+import type { Allocation } from './practice'
 import { AuthError } from './auth'
 import { taipeiDate } from './analysis'
 
@@ -95,6 +96,7 @@ export interface WorkspaceItem {
   updated_at: string
 }
 export interface Valuation {
+  allocation?: Allocation
   complete: boolean
   as_of: string
   realized: string
@@ -175,7 +177,7 @@ export async function labRequest<T>(
       const validation = data.error?.code === 'VALIDATION_ERROR'
       throw new AuthError(
         validation
-          ? '輸入條件不正確，請檢查日期、數值與候選筆數。'
+          ? '輸入條件不正確，請檢查日期、數值與必填欄位。'
           : (data.error?.message ?? '查詢暫時無法完成。'),
         response.status,
         data.error?.code,

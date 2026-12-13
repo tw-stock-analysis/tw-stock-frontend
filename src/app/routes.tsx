@@ -2,10 +2,12 @@ import { InstrumentsPage, loadInstruments } from '../pages/InstrumentsPage'
 import { FactorPage } from '../pages/FactorPage'
 import { BacktestPage } from '../pages/BacktestPage'
 import { WorkspacePage } from '../pages/WorkspacePage'
-import { Navigate, type RouteObject } from 'react-router-dom'
+import type { RouteObject } from 'react-router-dom'
 import { HomePage } from '../pages/HomePage'
 import { NotFoundPage } from '../pages/NotFoundPage'
-import { StockDetailPage } from '../pages/StockDetailPage'
+import { PersonalWatchlistsPage } from '../pages/PersonalWatchlistsPage'
+import { loadCompanyStudy } from '../services/companyStudy'
+import { ComparisonSelectionProvider } from '../components/ComparisonSelection'
 import { StockAnalysisPage } from '../pages/StockAnalysisPage'
 import { AdvancedResearchPage } from '../pages/AdvancedResearchPage'
 import { loadAdvancedResearch } from '../services/advanced'
@@ -15,7 +17,7 @@ import { TradingCatalogPage } from '../pages/TradingCatalogPage'
 import { TradingDatasetPage } from '../pages/TradingDatasetPage'
 import { TradingErrorPage } from '../pages/TradingErrorPage'
 import { loadCatalog, loadDataset } from '../services/twse'
-import { loadStocks, loadStockDetail } from '../services/stocks'
+import { loadStocks } from '../services/stocks'
 import { WatchlistPage } from '../pages/WatchlistPage'
 import { App } from './App'
 import { AuthProvider, RequireAuth } from '../features/auth/AuthProvider'
@@ -47,7 +49,9 @@ export const routes: RouteObject[] = [
     path: '/',
     element: (
       <AuthProvider>
-        <App />
+        <ComparisonSelectionProvider>
+          <App />
+        </ComparisonSelectionProvider>
       </AuthProvider>
     ),
     hydrateFallbackElement: (
@@ -102,11 +106,19 @@ export const routes: RouteObject[] = [
         loader: loadAdvancedResearch,
         errorElement: <TradingErrorPage />,
       },
+      {
+        path: 'learn',
+        lazy: async () => ({
+          Component: (await import('../pages/LearnPage')).LearnPage,
+        }),
+      },
       { path: 'research/factors', element: <FactorPage /> },
       { path: 'research/backtest', element: <BacktestPage /> },
       {
         path: 'research',
-        element: <Navigate to="/research/screener" replace />,
+        lazy: async () => ({
+          Component: (await import('../pages/ResearchHubPage')).ResearchHubPage,
+        }),
       },
       {
         path: 'research/screener',
@@ -143,6 +155,13 @@ export const routes: RouteObject[] = [
       {
         element: <RequireAuth />,
         children: [
+          { path: 'watchlists', element: <PersonalWatchlistsPage /> },
+          {
+            path: 'practice',
+            lazy: async () => ({
+              Component: (await import('../pages/PracticePage')).PracticePage,
+            }),
+          },
           { path: 'account/sessions', element: <SessionsPage /> },
           { path: 'workspace', element: <WorkspacePage key="workspace" /> },
           {
@@ -190,13 +209,12 @@ export const routes: RouteObject[] = [
       },
       {
         path: 'stocks/:code',
-        element: <StockDetailPage />,
-        loader: loadStockDetail,
+        lazy: async () => ({
+          Component: (await import('../pages/CompanyResearchPage'))
+            .CompanyResearchPage,
+          loader: loadCompanyStudy,
+        }),
         errorElement: <TradingErrorPage />,
-      },
-      {
-        path: 'watchlists',
-        element: <Navigate to="/watchlists/demo" replace />,
       },
       { path: 'watchlists/demo', element: <WatchlistPage /> },
       { path: '*', element: <NotFoundPage /> },
